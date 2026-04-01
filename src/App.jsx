@@ -347,13 +347,11 @@ const Hero = () => {
             transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
             className="relative group w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] md:w-[420px] md:h-[420px]"
           >
-            <div className="absolute inset-0 bg-[#008F68] rounded-[2rem] translate-x-4 translate-y-4 md:translate-x-8 md:translate-y-8 transition-transform duration-500 group-hover:translate-x-3 group-hover:translate-y-3 md:group-hover:translate-x-4 md:group-hover:translate-y-4" />
-
             <div className="relative z-10 w-full h-full rounded-[2rem] overflow-hidden border border-zinc-800 bg-zinc-900">
               <img
                 src={img}
                 alt="Ashish Mehra"
-                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100"
+                className="w-full h-full object-cover  hover:grayscale-0 transition-all duration-700 ease-in-out scale-105 group-hover:scale-100"
               />
             </div>
           </motion.div>
@@ -395,7 +393,7 @@ const About = () => {
     <section id="about" className="py-24 md:py-32 px-4 relative z-10">
       <div className="max-w-5xl mx-auto">
         <FadeIn>
-          <SectionHeading title="about_ashish" />
+          <SectionHeading title="About" />
 
           <motion.div
             ref={cardRef}
@@ -463,13 +461,25 @@ const Skills = () => {
   const skillCategories = [
     {
       title: "Frontend",
-      skills: ["React", "HTML5", "CSS3", "JavaScript", "Tailwind CSS"],
+      skills: [
+        "React",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "Tailwind CSS",
+        "GSAP",
+        "Framer Motion",
+        "ScrollTrigger",
+      ],
     },
-    { title: "Backend", skills: ["Node.js", "Express.js"] },
-    { title: "Database", skills: ["MongoDB"] },
+    {
+      title: "Backend",
+      skills: ["Node.js", "Express.js", "REST APIs", "JWT", "RBAC"],
+    },
+    { title: "Database", skills: ["MongoDB", "MySQL"] },
     {
       title: "Tools / Others",
-      skills: ["REST APIs", "JWT", "Git", "Postman", "Vite"],
+      skills: ["GitHub", "Postman", "Render", "Vercel"],
     },
   ];
 
@@ -619,7 +629,7 @@ const Experience = () => {
                 @ Incubation Masters Pvt. Limited
               </h4>
               <p className="text-xs md:text-sm text-zinc-500 mb-6 md:mb-8 border-b border-zinc-800 pb-4 inline-block font-light">
-                October 2023 - Present
+                December 2025 - Present
               </p>
 
               <motion.ul
@@ -679,45 +689,72 @@ const ProjectCard = ({ project, index }) => {
 
   return (
     <FadeIn delay={index * 0.1}>
-      <motion.div
-        ref={cardRef}
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
-        style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="h-full bg-zinc-900 rounded-3xl border border-zinc-800 p-6 md:p-9 flex flex-col group transition-all duration-300 hover:border-[#00E59B]/50 hover:bg-zinc-800 md:cursor-alias overflow-hidden"
+      {/* Poore card ko clickable banane ke liye motion.a use kiya hai */}
+      <motion.a
+        href={project.link}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block h-full cursor-pointer"
+        whileHover={{ scale: 1.02 }}
+        transition={{ type: "spring", stiffness: 400, damping: 10 }}
       >
-        <div className="absolute top-0 right-0 w-32 h-32 md:w-40 md:h-40 bg-[#00E59B]/0 rounded-full blur-[100px] group-hover:bg-[#00E59B]/20 transition-all duration-1000 pointer-events-none" />
-
-        <div
-          style={{ transform: "translateZ(30px)" }}
-          className="absolute -left-2 -top-2 md:-left-5 md:-top-5 text-zinc-800/60 font-mono text-[120px] md:text-[160px] opacity-20 group-hover:text-[#00E59B] group-hover:opacity-10 transition-all duration-700 pointer-events-none select-none z-0"
+        <motion.div
+          ref={cardRef}
+          onMouseMove={onMouseMove}
+          onMouseLeave={onMouseLeave}
+          style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
+          className="h-full bg-zinc-900 rounded-3xl border border-zinc-800 p-6 md:p-9 flex flex-col group transition-all duration-300 hover:border-[#00E59B]/50 hover:bg-zinc-800 overflow-hidden relative"
         >
-          {index === 0 ? "{/}" : "</>"}
-        </div>
+          <div className="absolute top-0 right-0 w-32 h-32 md:w-40 md:h-40 bg-[#00E59B]/0 rounded-full blur-[100px] group-hover:bg-[#00E59B]/20 transition-all duration-1000 pointer-events-none" />
 
-        <div
-          style={{ transform: "translateZ(60px)" }}
-          className="relative z-10 flex flex-col h-full mt-2 md:mt-4"
-        >
-          <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-white group-hover:text-[#00E59B] transition-colors duration-300 tracking-tight">
-            {project.title}
-          </h3>
-          <p className="text-sm md:text-base text-zinc-400 mb-8 md:mb-10 flex-grow leading-relaxed font-light">
-            {project.description}
-          </p>
-
-          <div className="flex flex-wrap gap-2 md:gap-3 mt-auto">
-            {project.tech.map((tech) => (
-              <span
-                key={tech}
-                className="text-[10px] md:text-xs font-mono text-zinc-300 bg-zinc-950 px-2 py-1 md:px-3 md:py-2 rounded-lg border border-zinc-800 group-hover:border-[#00E59B]/40 transition-colors"
-              >
-                {tech}
-              </span>
-            ))}
+          {/* External Link Icon - Top Right me chhota sa dikhega */}
+          <div className="absolute top-6 right-6 text-zinc-500 group-hover:text-[#00E59B] transition-colors">
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              />
+            </svg>
           </div>
-        </div>
-      </motion.div>
+
+          <div
+            style={{ transform: "translateZ(30px)" }}
+            className="absolute -left-2 -top-2 md:-left-5 md:-top-5 text-zinc-800/60 font-mono text-[120px] md:text-[160px] opacity-20 group-hover:text-[#00E59B] group-hover:opacity-10 transition-all duration-700 pointer-events-none select-none z-0"
+          >
+            {index === 0 ? "{/}" : "</>"}
+          </div>
+
+          <div
+            style={{ transform: "translateZ(60px)" }}
+            className="relative z-10 flex flex-col h-full mt-2 md:mt-4"
+          >
+            <h3 className="text-xl md:text-2xl font-bold mb-3 md:mb-4 text-white group-hover:text-[#00E59B] transition-colors duration-300 tracking-tight">
+              {project.title}
+            </h3>
+            <p className="text-sm md:text-base text-zinc-400 mb-8 md:mb-10 flex-grow leading-relaxed font-light">
+              {project.description}
+            </p>
+
+            <div className="flex flex-wrap gap-2 md:gap-3 mt-auto">
+              {project.tech.map((tech) => (
+                <span
+                  key={tech}
+                  className="text-[10px] md:text-xs font-mono text-zinc-300 bg-zinc-950 px-2 py-1 md:px-3 md:py-2 rounded-lg border border-zinc-800 group-hover:border-[#00E59B]/40 transition-colors"
+                >
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+      </motion.a>
     </FadeIn>
   );
 };
@@ -729,12 +766,14 @@ const Projects = () => {
       description:
         "A comprehensive buyer-seller marketplace enabling Madhya Pradesh sellers to list products. Features include intricate request approval flows and order inquiry tracking systems.",
       tech: ["MongoDB", "Express", "React", "Node.js", "Redux"],
+      link: "https://source-from-mp.vercel.app/", // <-- Yahan link badal lena
     },
     {
       title: "India Mexico Business Council",
       description:
         "A business networking platform connecting Indian and Mexican business entities. Facilitates member profiles, event updates, and B2B communication channels.",
       tech: ["MongoDB", "Express", "React", "Node.js", "Redux"],
+      link: "https://mexicoindia.org/", // <-- Yahan link badal lena
     },
   ];
 
@@ -952,29 +991,37 @@ const Contact = () => {
           </motion.div>
 
           <div className="mt-16 md:mt-20 flex flex-wrap justify-center items-center gap-6 md:gap-9 text-zinc-500 font-mono text-xs md:text-sm tracking-wide">
-            {["Email", "GitHub", "LinkedIn"].map((item, i) => (
-              <React.Fragment key={item}>
-                <motion.a
-                  href={
-                    item === "Email" ? "mailto:ashishmehra6266@gmail.com" : "#"
-                  }
-                  target="_blank"
-                  whileHover={{
-                    y: -4,
-                    color: "#00E59B",
-                    textShadow: "0 0 10px rgba(0,229,155,0.5)",
-                  }}
-                  className="transition-colors uppercase hover:text-[#00E59B] font-medium"
-                >
-                  {`>_ ${item}`}
-                </motion.a>
-                {i !== 2 && (
-                  <div className="text-zinc-800 text-lg md:text-xl hidden sm:block">
-                    |
-                  </div>
-                )}
-              </React.Fragment>
-            ))}
+            {["Email", "GitHub", "LinkedIn"].map((item, i) => {
+              // Logic to define href based on item name
+              let href = "#";
+              if (item === "Email") href = "mailto:ashishmehra6266@gmail.com";
+              if (item === "GitHub") href = "https://github.com/Ashishmehra45"; // <-- Apni link yahan daal
+              if (item === "LinkedIn")
+                href = "https://www.linkedin.com/in/ashish-mehra-a60879268/"; // <-- Apni link yahan daal
+
+              return (
+                <React.Fragment key={item}>
+                  <motion.a
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer" // Security ke liye zaroori hai
+                    whileHover={{
+                      y: -4,
+                      color: "#00E59B",
+                      textShadow: "0 0 10px rgba(0,229,155,0.5)",
+                    }}
+                    className="transition-colors uppercase hover:text-[#00E59B] font-medium"
+                  >
+                    {`>_ ${item}`}
+                  </motion.a>
+                  {i !== 2 && (
+                    <div className="text-zinc-800 text-lg md:text-xl hidden sm:block">
+                      |
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
           </div>
         </FadeIn>
       </div>
