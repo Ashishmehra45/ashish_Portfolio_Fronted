@@ -588,7 +588,7 @@ const Experience = () => {
     <section id="experience" className="py-24 md:py-32 px-4 relative z-10">
       <div className="max-w-4xl mx-auto">
         <FadeIn>
-          <SectionHeading title="experience_log" />
+          <SectionHeading title="experience" />
 
           <div className="relative pl-8 md:pl-0">
             {/* Animated Timeline Line */}
@@ -995,9 +995,9 @@ const Contact = () => {
               // Logic to define href based on item name
               let href = "#";
               if (item === "Email") href = "mailto:ashishmehra6266@gmail.com";
-              if (item === "GitHub") href = "https://github.com/Ashishmehra45"; // <-- Apni link yahan daal
+              if (item === "GitHub") href = "https://github.com/Ashishmehra45"; 
               if (item === "LinkedIn")
-                href = "https://www.linkedin.com/in/ashish-mehra-a60879268/"; // <-- Apni link yahan daal
+                href = "https://www.linkedin.com/in/ashish-mehra-a60879268/"; 
 
               return (
                 <React.Fragment key={item}>
